@@ -22,7 +22,13 @@ In motor insurance pricing, accurately estimating claim probability is essential
 ## Key Methodological Insight: Annualized Risk Scoring
 
 When ranking drivers using raw predicted probabilities, the risk decile curve was U-shaped because the model sorted policies by **observation duration (`Exposure`)** rather than intrinsic driver risk. By predicting each contract *as if observed for a full year* (`Exposure = 1` at prediction time), the decile curve becomes strictly monotonic and separates the riskiest decile from the safest decile by a factor of **4.1x** (GLM) to **5.7x** (Gradient Boosting).
+## Key Visualizations
 
+### Exploratory Data Analysis (Claim Frequency by Risk Factor)
+![EDA - Claim frequency by risk factor](figures/pkg_fig_eda.png)
+
+### Risk Ranking by Decile (Annualized Exposure)
+![Risk ranking by decile](figures/pkg_fig_decile.png)
 ## Validation Strategy (Anti-Leakage)
 
 * **Hold-out Test Set:** **20%** (**31,973** policies) strictly isolated until final evaluation (Week 4).
